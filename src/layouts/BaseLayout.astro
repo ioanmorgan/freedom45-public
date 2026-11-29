@@ -29,6 +29,12 @@ const isPreview = base !== '/';
   <link rel="icon" type="image/png" sizes="96x96" href={`${base}favicon-96.png`}>
   <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`}>
   <slot name="head" />
+  <script is:inline>
+    // Glass prototype: on unless switched off on this device
+    var off = false;
+    try { off = localStorage.getItem('f45-glass') === 'off'; } catch (e) {}
+    if (!off) document.documentElement.classList.add('glass');
+  </script>
   {googleFonts && (
     <>
       <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,9 +45,27 @@ const isPreview = base !== '/';
 </head>
 <body>
   <slot />
+  <button type="button" class="glass-switch" aria-pressed="true"><span class="dot" aria-hidden="true"></span><span class="label">Glass on</span></button>
+  <script is:inline>
+    (function () {
+      var b = document.querySelector('.glass-switch'), html = document.documentElement;
+      function show() {
+        var on = html.classList.contains('glass');
+        b.setAttribute('aria-pressed', String(on));
+        b.querySelector('.label').textContent = on ? 'Glass on' : 'Glass off';
+      }
+      b.addEventListener('click', function () {
+        html.classList.toggle('glass');
+        try { localStorage.setItem('f45-glass', html.classList.contains('glass') ? 'on' : 'off'); } catch (e) {}
+        show();
+      });
+      show();
+    })();
+  </script>
 </body>
 </html>
 
 <style is:global>
   @import '../styles/global.css';
+  @import '../styles/glass.css';
 </style>

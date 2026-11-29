@@ -1,0 +1,115 @@
+/* Glass prototype (prototype/glass, 2026-11-29). Paint only: no size, padding, margin or
+   position changes, so every control stays where it is. Everything sits under html.glass,
+   so switching the class off gives back today's site exactly. */
+
+html.glass {
+  --glass-fill: linear-gradient(135deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.34));
+  --glass-fill-strong: linear-gradient(135deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.5));
+  --glass-edge: rgba(255, 255, 255, 0.75);
+  --glass-blur: blur(22px) saturate(180%);
+  --glass-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.25),
+    0 10px 30px -12px rgba(30, 41, 99, 0.18),
+    0 2px 6px rgba(30, 41, 99, 0.05);
+}
+
+/* The colour field behind: a little crisper so the frost has something to soften */
+html.glass .mesh-wrap { filter: blur(48px) saturate(125%); }
+
+/* Panels and cards */
+html.glass .cp .card,
+html.glass .card,
+html.glass .work-card,
+html.glass .facts,
+html.glass .service,
+html.glass .cta-section {
+  background: var(--glass-fill);
+  border-color: var(--glass-edge);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+}
+/* Work cards keep their stage colour down the left */
+html.glass .work-card { border-left-color: var(--stage); }
+
+html.glass .cp a.card--link { transition: box-shadow 0.2s, background 0.2s; }
+html.glass .cp a.card--link:hover {
+  background: var(--glass-fill-strong);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 16px 36px -14px rgba(37, 99, 235, 0.3),
+    0 2px 6px rgba(30, 41, 99, 0.06);
+}
+
+/* The tinted band and the one big message: coloured glass */
+html.glass .cp .band {
+  background: linear-gradient(135deg, rgba(219, 234, 254, 0.55), rgba(237, 233, 254, 0.5));
+  border-color: rgba(255, 255, 255, 0.7);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+}
+html.glass .cp .feature {
+  background:
+    radial-gradient(120% 80% at 0% 0%, rgba(255, 255, 255, 0.22), transparent 55%),
+    linear-gradient(135deg, rgba(29, 78, 216, 0.9), rgba(109, 40, 217, 0.9));
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.18),
+    0 20px 44px -18px rgba(76, 29, 149, 0.5);
+}
+
+/* Buttons and chips: glass pills; the primary keeps its solid blue with a sheen */
+html.glass .cp .btn,
+html.glass .cp .related a,
+html.glass .cta-email {
+  background: var(--glass-fill);
+  border-color: var(--glass-edge);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  backdrop-filter: blur(14px) saturate(180%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 4px 12px -6px rgba(30, 41, 99, 0.2);
+}
+html.glass .cp .related a:hover,
+html.glass .cta-email:hover { background: var(--glass-fill-strong); border-color: #1d4ed8; }
+html.glass .cp .btn--primary,
+html.glass .cta-primary {
+  background: linear-gradient(180deg, #3b6ff0 0%, #1d4ed8 100%);
+  border-color: #1d4ed8;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 6px 16px -6px rgba(29, 78, 216, 0.55);
+}
+html.glass .cp .btn--light {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(255, 255, 255, 0.95);
+  box-shadow: inset 0 1px 0 #fff, 0 6px 16px -8px rgba(15, 23, 42, 0.45);
+}
+
+/* Header: a frosted bar instead of the soft fade, still growing in with the scroll */
+html.glass .site-header::before {
+  height: calc(var(--nav-end, 70px) + 14px);
+  background: linear-gradient(180deg, rgba(240, 242, 245, 0.72), rgba(240, 242, 245, 0.5));
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.8), 0 6px 20px -12px rgba(30, 41, 99, 0.25);
+}
+
+/* Browsers without backdrop-filter get a solid enough panel to keep text contrast */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html.glass { --glass-fill: rgba(255, 255, 255, 0.82); --glass-fill-strong: rgba(255, 255, 255, 0.92); }
+  html.glass .site-header::before { background: rgba(240, 242, 245, 0.96); }
+}
+
+/* The prototype's own on/off switch, so the two looks can be compared on any page */
+.glass-switch {
+  position: fixed; right: 1rem; bottom: 1rem; z-index: 200;
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font: 600 0.8125rem/1 var(--font); color: var(--text-primary);
+  padding: 0.55rem 0.9rem; border-radius: 100px; cursor: pointer;
+  background: rgba(255, 255, 255, 0.85); border: 1px solid rgba(0, 0, 0, 0.12);
+  box-shadow: 0 6px 18px -8px rgba(30, 41, 99, 0.35);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+.glass-switch .dot { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: #94a3b8; }
+html.glass .glass-switch .dot { background: #16a34a; }
