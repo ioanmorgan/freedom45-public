@@ -86,8 +86,10 @@ html.glass .cp .btn--light {
   box-shadow: inset 0 1px 0 #fff, 0 6px 16px -8px rgba(15, 23, 42, 0.45);
 }
 
-/* Header: a frosted bar instead of the soft fade, still growing in with the scroll */
+/* Header: a frosted bar instead of the soft fade, there all the time */
 html.glass .site-header::before {
+  transform: none;
+  transition: none;
   height: calc(var(--nav-end, 70px) + 14px);
   background: linear-gradient(180deg, rgba(240, 242, 245, 0.72), rgba(240, 242, 245, 0.5));
   -webkit-backdrop-filter: var(--glass-blur);

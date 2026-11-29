@@ -50,28 +50,30 @@ const isPreview = base !== '/';
   <slot />
   <PrototypeSwitches />
   <script is:inline>
-    // Cards rise in: mark only what starts below the fold, then reveal each as it arrives,
-    // a short stagger within each batch
+    // Cards rise in (only what starts below the fold) and glint once as each comes into view,
+    // with a short stagger within each batch
     (function () {
       if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       var sel = '.cp .card, .work-card, .service, .facts, .cta-section, .cp .feature, .cp .band, .cp .step';
-      var wait = [].filter.call(document.querySelectorAll(sel), function (el) {
-        return el.getBoundingClientRect().top > window.innerHeight;
+      var all = [].slice.call(document.querySelectorAll(sel));
+      all.forEach(function (el) {
+        if (el.getBoundingClientRect().top > window.innerHeight) el.classList.add('rise-wait');
       });
-      wait.forEach(function (el) { el.classList.add('rise-wait'); });
       var io = new IntersectionObserver(function (entries) {
         var i = 0;
         entries.forEach(function (e) {
           if (!e.isIntersecting) return;
-          var el = e.target, delay = i++ * 70;
+          var el = e.target, delay = i++ * 110, rising = el.classList.contains('rise-wait');
+          io.unobserve(el);
           el.style.setProperty('--rise-delay', delay + 'ms');
-          el.classList.add('in');
+          el.style.setProperty('--glint-delay', (delay + (rising ? 450 : 300)) + 'ms');
+          if (rising) el.classList.add('in');
+          el.classList.add('glint-now');
           // Done: hand the card back to its own hover transitions
-          setTimeout(function () { el.classList.remove('rise-wait', 'in'); el.style.removeProperty('--rise-delay'); }, delay + 650);
-          io.unobserve(e.target);
+          setTimeout(function () { el.classList.remove('rise-wait', 'in', 'glint-now'); }, delay + 1700);
         });
-      }, { rootMargin: '0px 0px -8% 0px' });
-      wait.forEach(function (el) { io.observe(el); });
+      }, { rootMargin: '0px 0px -12% 0px' });
+      all.forEach(function (el) { io.observe(el); });
     })();
   </script>
 </body>
