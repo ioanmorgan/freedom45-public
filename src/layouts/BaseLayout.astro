@@ -1,5 +1,6 @@
 ---
 import { pageUrl } from '../config';
+import PrototypeSwitches from '../components/PrototypeSwitches.astro';
 
 interface Props {
   title: string;
@@ -30,10 +31,12 @@ const isPreview = base !== '/';
   <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`}>
   <slot name="head" />
   <script is:inline>
-    // Glass prototype: on unless switched off on this device
-    var off = false;
-    try { off = localStorage.getItem('f45-glass') === 'off'; } catch (e) {}
-    if (!off) document.documentElement.classList.add('glass');
+    // Glass and motion prototype: every effect on unless switched off on this device
+    ['glass', 'm-rise', 'm-glint', 'm-pop', 'm-nav', 'm-shimmer'].forEach(function (k) {
+      var off = false;
+      try { off = localStorage.getItem('f45-proto-' + k) === 'off'; } catch (e) {}
+      if (!off) document.documentElement.classList.add(k);
+    });
   </script>
   {googleFonts && (
     <>
@@ -45,21 +48,30 @@ const isPreview = base !== '/';
 </head>
 <body>
   <slot />
-  <button type="button" class="glass-switch" aria-pressed="true"><span class="dot" aria-hidden="true"></span><span class="label">Glass on</span></button>
+  <PrototypeSwitches />
   <script is:inline>
+    // Cards rise in: mark only what starts below the fold, then reveal each as it arrives,
+    // a short stagger within each batch
     (function () {
-      var b = document.querySelector('.glass-switch'), html = document.documentElement;
-      function show() {
-        var on = html.classList.contains('glass');
-        b.setAttribute('aria-pressed', String(on));
-        b.querySelector('.label').textContent = on ? 'Glass on' : 'Glass off';
-      }
-      b.addEventListener('click', function () {
-        html.classList.toggle('glass');
-        try { localStorage.setItem('f45-glass', html.classList.contains('glass') ? 'on' : 'off'); } catch (e) {}
-        show();
+      if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var sel = '.cp .card, .work-card, .service, .facts, .cta-section, .cp .feature, .cp .band, .cp .step';
+      var wait = [].filter.call(document.querySelectorAll(sel), function (el) {
+        return el.getBoundingClientRect().top > window.innerHeight;
       });
-      show();
+      wait.forEach(function (el) { el.classList.add('rise-wait'); });
+      var io = new IntersectionObserver(function (entries) {
+        var i = 0;
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          var el = e.target, delay = i++ * 70;
+          el.style.setProperty('--rise-delay', delay + 'ms');
+          el.classList.add('in');
+          // Done: hand the card back to its own hover transitions
+          setTimeout(function () { el.classList.remove('rise-wait', 'in'); el.style.removeProperty('--rise-delay'); }, delay + 650);
+          io.unobserve(e.target);
+        });
+      }, { rootMargin: '0px 0px -8% 0px' });
+      wait.forEach(function (el) { io.observe(el); });
     })();
   </script>
 </body>
@@ -68,4 +80,5 @@ const isPreview = base !== '/';
 <style is:global>
   @import '../styles/global.css';
   @import '../styles/glass.css';
+  @import '../styles/motion.css';
 </style>
