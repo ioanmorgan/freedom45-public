@@ -133,3 +133,16 @@ html.glass a.work-pill:hover { background: rgba(191, 219, 254, 0.9); }
   html.glass .cp .band { background: #eef2ff; }
   html.glass .cp .feature { background: linear-gradient(135deg, #1d4ed8, #6d28d9); }
 }
+
+/* Phones: the frost is redrawn every frame the background drifts behind it, which budget phones
+   feel. Lighter blur, no frost on the small pills (they're near-solid anyway), a cheaper
+   background blur, and the drift pauses while the page is scrolling (BaseLayout's script). */
+@media (max-width: 768px), (hover: none) {
+  html.glass { --glass-blur: blur(10px) saturate(140%); }
+  html.glass .mesh-wrap { filter: blur(40px); }
+  html.glass :is(.cp .btn, .cp .related a, .cta-email, .cp .tag, .work-pill) {
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  html.glass :is(.cp .btn:not(.btn--primary, .btn--light), .cp .related a, .cta-email) { background: rgba(255, 255, 255, 0.8); }
+  html.glass.scrolling .blob { animation-play-state: paused; }
+}

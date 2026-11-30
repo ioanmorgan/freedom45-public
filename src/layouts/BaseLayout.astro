@@ -50,6 +50,16 @@ const isPreview = base !== '/';
   <slot />
   <PrototypeSwitches />
   <script is:inline>
+    // Pause the background drift while scrolling (the phone rule in glass.css uses it)
+    (function () {
+      var t, html = document.documentElement;
+      addEventListener('scroll', function () {
+        html.classList.add('scrolling');
+        clearTimeout(t);
+        t = setTimeout(function () { html.classList.remove('scrolling'); }, 200);
+      }, { passive: true });
+    })();
+
     // Cards rise in (only what starts below the fold) and glint once as each comes into view,
     // with a short stagger within each batch
     (function () {
