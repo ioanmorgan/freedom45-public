@@ -134,11 +134,20 @@ html.glass a.work-pill:hover { background: rgba(191, 219, 254, 0.9); }
   html.glass .cp .feature { background: linear-gradient(135deg, #1d4ed8, #6d28d9); }
 }
 
-/* Phones: the frost is redrawn every frame the background drifts behind it, which budget phones
-   feel. Lighter blur, no frost on the small pills (they're near-solid anyway), a cheaper
-   background blur, and the drift pauses while the page is scrolling (BaseLayout's script). */
+/* Phones: frost is redrawn every frame the background drifts behind it, which budget phones
+   feel. So no frost on panels, cards or pills - a slightly more solid fill, with the bright
+   edges and shadow, still reads as glass - and only the header bar keeps a light frost. A
+   cheaper background blur, and the drift pauses while the page is scrolling (BaseLayout). */
 @media (max-width: 768px), (hover: none) {
-  html.glass { --glass-blur: blur(10px) saturate(140%); }
+  html.glass {
+    --glass-blur: none;
+    --glass-fill: linear-gradient(135deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.56));
+    --glass-fill-strong: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.72));
+  }
+  html.glass .site-header::before {
+    -webkit-backdrop-filter: blur(10px) saturate(140%);
+    backdrop-filter: blur(10px) saturate(140%);
+  }
   html.glass .mesh-wrap { filter: blur(40px); }
   html.glass :is(.cp .btn, .cp .related a, .cta-email, .cp .tag, .work-pill) {
     -webkit-backdrop-filter: none; backdrop-filter: none;
