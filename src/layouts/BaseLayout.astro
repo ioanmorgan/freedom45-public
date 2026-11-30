@@ -29,6 +29,18 @@ const isPreview = base !== '/';
   <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`}>
   <link rel="icon" type="image/png" sizes="96x96" href={`${base}favicon-96.png`}>
   <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`}>
+  <meta name="color-scheme" content="light">
+  <style is:inline>
+    /* The page colour before any stylesheet arrives, so a page change never flashes the dark
+       frame behind it; and supporting browsers keep the old page up until the new one is
+       ready, then cross-fade (a plain switch under reduced motion) */
+    html { background: #f0f2f5; }
+    @view-transition { navigation: auto; }
+    ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.18s; }
+    @media (prefers-reduced-motion: reduce) {
+      ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+    }
+  </style>
   <slot name="head" />
   <script is:inline>
     // Glass and motion prototype: every effect on unless switched off on this device
