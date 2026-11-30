@@ -1,0 +1,157 @@
+/* The glass look (2026-11-29). Paint only: no size, padding, margin or position changes, so
+   every control stays where it is. Everything sits under html.glass (set in BaseLayout);
+   taking the class off gives back the old flat look exactly. */
+
+html.glass {
+  --glass-fill: linear-gradient(135deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.34));
+  --glass-fill-strong: linear-gradient(135deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.5));
+  --glass-edge: rgba(255, 255, 255, 0.75);
+  --glass-blur: blur(22px) saturate(180%);
+  --glass-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.25),
+    0 10px 30px -12px rgba(30, 41, 99, 0.18),
+    0 2px 6px rgba(30, 41, 99, 0.05);
+}
+
+/* The colour field behind: a little crisper so the frost has something to soften */
+html.glass .mesh-wrap { filter: blur(48px) saturate(125%); }
+
+/* Panels and cards */
+html.glass .cp .card,
+html.glass .card,
+html.glass .work-card,
+html.glass .facts,
+html.glass .service,
+html.glass .cta-section {
+  background: var(--glass-fill);
+  border-color: var(--glass-edge);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+}
+/* Work cards keep their stage colour down the left */
+html.glass .work-card { border-left-color: var(--stage); }
+
+html.glass .cp a.card--link { transition: box-shadow 0.2s, background 0.2s; }
+html.glass .cp a.card--link:hover {
+  background: var(--glass-fill-strong);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 16px 36px -14px rgba(37, 99, 235, 0.3),
+    0 2px 6px rgba(30, 41, 99, 0.06);
+}
+
+/* The tinted band and the one big message: coloured glass */
+html.glass .cp .band {
+  background: linear-gradient(135deg, rgba(219, 234, 254, 0.55), rgba(237, 233, 254, 0.5));
+  border-color: rgba(255, 255, 255, 0.7);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+}
+html.glass .cp .feature {
+  background:
+    radial-gradient(120% 80% at 0% 0%, rgba(255, 255, 255, 0.22), transparent 55%),
+    linear-gradient(135deg, rgba(29, 78, 216, 0.9), rgba(109, 40, 217, 0.9));
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.18),
+    0 20px 44px -18px rgba(76, 29, 149, 0.5);
+}
+
+/* Buttons and chips: glass pills; the primary keeps its solid blue with a sheen */
+html.glass .cp .btn,
+html.glass .cp .related a,
+html.glass .cta-email {
+  background: var(--glass-fill);
+  border-color: var(--glass-edge);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  backdrop-filter: blur(14px) saturate(180%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 4px 12px -6px rgba(30, 41, 99, 0.2);
+}
+html.glass .cp .related a:hover,
+html.glass .cta-email:hover { background: var(--glass-fill-strong); border-color: #1d4ed8; }
+html.glass .cp .btn--primary,
+html.glass .cta-primary {
+  background: linear-gradient(180deg, #3b6ff0 0%, #1d4ed8 100%);
+  border-color: #1d4ed8;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 6px 16px -6px rgba(29, 78, 216, 0.55);
+}
+html.glass .cp .btn--light {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(255, 255, 255, 0.95);
+  box-shadow: inset 0 1px 0 #fff, 0 6px 16px -8px rgba(15, 23, 42, 0.45);
+}
+
+/* Header: a frosted bar instead of the soft fade, there all the time */
+html.glass .site-header::before {
+  transform: none;
+  transition: none;
+  height: calc(var(--nav-end, 70px) + 14px);
+  background: linear-gradient(180deg, rgba(240, 242, 245, 0.72), rgba(240, 242, 245, 0.5));
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.8), 0 6px 20px -12px rgba(30, 41, 99, 0.25);
+}
+
+/* Browsers without backdrop-filter get a solid enough panel to keep text contrast */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html.glass { --glass-fill: rgba(255, 255, 255, 0.82); --glass-fill-strong: rgba(255, 255, 255, 0.92); }
+  html.glass .site-header::before { background: rgba(240, 242, 245, 0.96); }
+}
+
+
+/* Labels: lightly tinted glass instead of flat blocks (inset ring, so no size change) */
+html.glass .cp .tag,
+html.glass .work-pill {
+  background: linear-gradient(135deg, rgba(219, 234, 254, 0.85), rgba(219, 234, 254, 0.55));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 0 0 1px rgba(37, 99, 235, 0.14);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+html.glass .cp .tag--alt,
+html.glass .work-pill--alt {
+  background: linear-gradient(135deg, rgba(237, 233, 254, 0.88), rgba(237, 233, 254, 0.58));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 0 0 1px rgba(124, 58, 237, 0.16);
+}
+html.glass .work-pill--plain {
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 0 0 1px rgba(15, 23, 42, 0.08);
+}
+html.glass a.work-pill:hover { background: rgba(191, 219, 254, 0.9); }
+
+/* Visitors who ask their device for less transparency get solid panels, no frosting */
+@media (prefers-reduced-transparency: reduce) {
+  html.glass {
+    --glass-fill: rgba(255, 255, 255, 0.95);
+    --glass-fill-strong: #fff;
+    --glass-blur: none;
+  }
+  html.glass .site-header::before { background: #f0f2f5; }
+  html.glass .cp .band { background: #eef2ff; }
+  html.glass .cp .feature { background: linear-gradient(135deg, #1d4ed8, #6d28d9); }
+}
+
+/* Phones: frost is redrawn every frame the background drifts behind it, which budget phones
+   feel. So no frost on panels, cards or pills - a slightly more solid fill, with the bright
+   edges and shadow, still reads as glass - and only the header bar keeps a light frost. A
+   cheaper background blur, and the drift pauses while the page is scrolling (BaseLayout). */
+@media (max-width: 768px), (hover: none) {
+  html.glass {
+    --glass-blur: none;
+    --glass-fill: linear-gradient(135deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.56));
+    --glass-fill-strong: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.72));
+  }
+  html.glass .site-header::before {
+    -webkit-backdrop-filter: blur(10px) saturate(140%);
+    backdrop-filter: blur(10px) saturate(140%);
+  }
+  html.glass .mesh-wrap { filter: blur(40px); }
+  html.glass :is(.cp .btn, .cp .related a, .cta-email, .cp .tag, .work-pill) {
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  html.glass :is(.cp .btn:not(.btn--primary, .btn--light), .cp .related a, .cta-email) { background: rgba(255, 255, 255, 0.8); }
+  html.glass.scrolling .blob { animation-play-state: paused; }
+}

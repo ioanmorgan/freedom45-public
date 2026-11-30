@@ -18,7 +18,7 @@ const isPreview = base !== '/';
 ---
 
 <!DOCTYPE html>
-<html lang={lang}>
+<html lang={lang} class="glass m-rise m-glint m-pop m-nav m-shimmer">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -28,6 +28,18 @@ const isPreview = base !== '/';
   <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`}>
   <link rel="icon" type="image/png" sizes="96x96" href={`${base}favicon-96.png`}>
   <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`}>
+  <meta name="color-scheme" content="light">
+  <style is:inline>
+    /* The page colour before any stylesheet arrives, so a page change never flashes the dark
+       frame behind it; and supporting browsers keep the old page up until the new one is
+       ready, then cross-fade (a plain switch under reduced motion) */
+    html { background: #f0f2f5; }
+    @view-transition { navigation: auto; }
+    ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.18s; }
+    @media (prefers-reduced-motion: reduce) {
+      ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+    }
+  </style>
   <slot name="head" />
   {googleFonts && (
     <>
@@ -39,9 +51,48 @@ const isPreview = base !== '/';
 </head>
 <body>
   <slot />
+  <script is:inline>
+    // Pause the background drift while scrolling (the phone rule in glass.css uses it)
+    (function () {
+      var t, html = document.documentElement;
+      addEventListener('scroll', function () {
+        html.classList.add('scrolling');
+        clearTimeout(t);
+        t = setTimeout(function () { html.classList.remove('scrolling'); }, 200);
+      }, { passive: true });
+    })();
+
+    // Cards rise in (only what starts below the fold) and glint once as each comes into view,
+    // with a short stagger within each batch
+    (function () {
+      if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var sel = '.cp .card, .work-card, .service, .facts, .cta-section, .cp .feature, .cp .band, .cp .step';
+      var all = [].slice.call(document.querySelectorAll(sel));
+      all.forEach(function (el) {
+        if (el.getBoundingClientRect().top > window.innerHeight) el.classList.add('rise-wait');
+      });
+      var io = new IntersectionObserver(function (entries) {
+        var i = 0;
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          var el = e.target, delay = i++ * 110, rising = el.classList.contains('rise-wait');
+          io.unobserve(el);
+          el.style.setProperty('--rise-delay', delay + 'ms');
+          el.style.setProperty('--glint-delay', (delay + (rising ? 450 : 300)) + 'ms');
+          if (rising) el.classList.add('in');
+          el.classList.add('glint-now');
+          // Done: hand the card back to its own hover transitions
+          setTimeout(function () { el.classList.remove('rise-wait', 'in', 'glint-now'); }, delay + 1700);
+        });
+      }, { rootMargin: '0px 0px -12% 0px' });
+      all.forEach(function (el) { io.observe(el); });
+    })();
+  </script>
 </body>
 </html>
 
 <style is:global>
   @import '../styles/global.css';
+  @import '../styles/glass.css';
+  @import '../styles/motion.css';
 </style>
