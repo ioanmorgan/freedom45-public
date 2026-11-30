@@ -1,6 +1,6 @@
-/* Glass prototype (prototype/glass, 2026-11-29). Paint only: no size, padding, margin or
-   position changes, so every control stays where it is. Everything sits under html.glass,
-   so switching the class off gives back today's site exactly. */
+/* The glass look (2026-11-29). Paint only: no size, padding, margin or position changes, so
+   every control stays where it is. Everything sits under html.glass (set in BaseLayout);
+   taking the class off gives back the old flat look exactly. */
 
 html.glass {
   --glass-fill: linear-gradient(135deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.34));

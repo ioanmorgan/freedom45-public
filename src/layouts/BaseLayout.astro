@@ -1,6 +1,5 @@
 ---
 import { pageUrl } from '../config';
-import PrototypeSwitches from '../components/PrototypeSwitches.astro';
 
 interface Props {
   title: string;
@@ -19,7 +18,7 @@ const isPreview = base !== '/';
 ---
 
 <!DOCTYPE html>
-<html lang={lang}>
+<html lang={lang} class="glass m-rise m-glint m-pop m-nav m-shimmer">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -42,14 +41,6 @@ const isPreview = base !== '/';
     }
   </style>
   <slot name="head" />
-  <script is:inline>
-    // Glass and motion prototype: every effect on unless switched off on this device
-    ['glass', 'm-rise', 'm-glint', 'm-pop', 'm-nav', 'm-shimmer'].forEach(function (k) {
-      var off = false;
-      try { off = localStorage.getItem('f45-proto-' + k) === 'off'; } catch (e) {}
-      if (!off) document.documentElement.classList.add(k);
-    });
-  </script>
   {googleFonts && (
     <>
       <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -60,7 +51,6 @@ const isPreview = base !== '/';
 </head>
 <body>
   <slot />
-  <PrototypeSwitches />
   <script is:inline>
     // Pause the background drift while scrolling (the phone rule in glass.css uses it)
     (function () {

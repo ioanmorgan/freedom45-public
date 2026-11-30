@@ -1,5 +1,5 @@
-/* Motion prototype (prototype/glass, 2026-11-29). Each effect has its own html class so it can
-   be switched on its own; all of it is off for visitors who ask for reduced motion. Transforms
+/* Motion (2026-11-29). Each effect has its own html class (set in BaseLayout) so one can be
+   dropped on its own; all of it is off for visitors who ask for reduced motion. Transforms
    and paint only: nothing changes size or pushes anything else. */
 
 @media (prefers-reduced-motion: no-preference) {
