@@ -5,6 +5,7 @@
 // it's for anyone, and the agency shortlist's first email links here.
 // Change the master first, then this page.
 import ContentLayout from '../layouts/ContentLayout.astro';
+const noSlash = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <ContentLayout
@@ -40,7 +41,7 @@ import ContentLayout from '../layouts/ContentLayout.astro';
     <h2>If we've found your business</h2>
     <p>We look for UK businesses that might need our development services and may email them to offer those services.</p>
     <ul>
-      <li><b>Sources:</b> publicly available ones: the Companies House register, public contract award notices (Contracts Finder and Find a Tender), trade-press news feeds, official job-board feeds, and the business's own website.</li>
+      <li><b>Sources:</b> publicly available ones: the Companies House register, public contract award notices (Contracts Finder and Find a Tender), trade-press news feeds, and the business's own website.</li>
       <li><b>What we keep:</b> the company's name and number, at most one general contact address it publishes (such as hello@), where and when we found it, the notice or news item that led us to it (a headline can name a person), and a score we use to sort the list.</li>
       <li><b>Basis:</b> our legitimate interest in finding business customers.</li>
       <li><b>How long:</b> if we don't contact you, we delete your details one month after finding them. If we do, we delete them 12 months after our last contact.</li>
@@ -50,7 +51,7 @@ import ContentLayout from '../layouts/ContentLayout.astro';
 
   <section>
     <h2>Who else sees it</h2>
-    <p>Our email, hosting and storage providers process personal data for us. Where a provider handles it outside the UK, it's protected by UK adequacy regulations or the ICO's approved contract terms; ask us for a copy.</p>
+    <p>Our email, hosting, storage and software providers process personal data for us. The current list, and where each one handles it, is at <a href={`${noSlash}/privacy/providers`}>freedom45.co.uk/privacy/providers</a>. Where a provider handles it outside the UK, it's protected by UK adequacy regulations or the ICO's approved contract terms; ask us for a copy.</p>
   </section>
 
   <section>

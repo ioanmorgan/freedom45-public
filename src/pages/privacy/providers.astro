@@ -1,0 +1,48 @@
+---
+// The providers list the privacy notice links to (master: the "Providers"
+// table in Freedom45/policies/privacy-notice.md). The notice says "the current
+// list", so keeping this page up to date doesn't need a new signature. Check it
+// at each six-monthly review. Change the master first, then this page.
+import ContentLayout from '../../layouts/ContentLayout.astro';
+const noSlash = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<ContentLayout
+  title="Our providers | Freedom45"
+  description="The providers that process personal data for Freedom45 Labs, what each does for us and where."
+  noCta
+>
+  <header>
+    <p class="eyebrow">Privacy</p>
+    <h1>Our <span class="g">providers.</span></h1>
+  </header>
+
+  <section>
+    <p>These providers process personal data for us, as described in our <a href={`${noSlash}/privacy`}>privacy notice</a>.</p>
+    <table role="table">
+      <thead role="rowgroup">
+        <tr role="row"><th role="columnheader" scope="col">Provider</th><th role="columnheader" scope="col">What it does for us</th><th role="columnheader" scope="col">Where</th></tr>
+      </thead>
+      <tbody role="rowgroup">
+        <tr role="row"><td role="cell">Namecheap</td><td role="cell">Email for freedom45.co.uk</td><td role="cell">US</td></tr>
+        <tr role="row"><td role="cell">GitHub</td><td role="cell">Hosts our website, code and business records</td><td role="cell">US</td></tr>
+        <tr role="row"><td role="cell">Anthropic</td><td role="cell">AI model provider: helps us draft and sort our work, including incoming leads</td><td role="cell">US</td></tr>
+      </tbody>
+    </table>
+    <p>Each transfer to the US is protected by UK adequacy regulations or the ICO's approved contract terms; ask us for a copy at <a href="mailto:contact@freedom45.co.uk">contact@freedom45.co.uk</a>.</p>
+  </section>
+</ContentLayout>
+
+<style>
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.95rem; }
+  th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem; border-bottom: 1px solid rgba(26, 26, 46, 0.15); }
+  th { font-weight: 600; }
+  /* Stack the rows on narrow phones so the page never scrolls sideways (WCAG 1.4.10) */
+  @media (max-width: 480px) {
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    table, tbody, tr, td { display: block; }
+    tr { padding: 0.6rem 0; border-bottom: 1px solid rgba(26, 26, 46, 0.15); }
+    td { border: 0; padding: 0.1rem 0; }
+    td:first-child { font-weight: 600; }
+  }
+</style>
