@@ -1,0 +1,63 @@
+---
+// Public copy of the company privacy notice (master:
+// Freedom45/policies/privacy-notice.md). Word for word. Unlike the signed
+// policies under policies/, it's linked from the footer and in the sitemap:
+// it's for anyone, and the agency shortlist's first email links here.
+// Change the master first, then this page.
+import ContentLayout from '../layouts/ContentLayout.astro';
+const noSlash = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<ContentLayout
+  title="Privacy notice | Freedom45"
+  description="How Freedom45 Labs uses personal data: website visitors, enquiries, clients and suppliers, and the businesses we may contact."
+  noCta
+>
+  <header>
+    <p class="eyebrow">Privacy</p>
+    <h1>Privacy <span class="g">notice.</span></h1>
+  </header>
+
+  <section>
+    <p><b>Who we are.</b> Freedom45 Labs Ltd (company number 17127746, registered in England and Wales) is the controller of the personal data described here. Contact: <a href="mailto:contact@freedom45.co.uk">contact@freedom45.co.uk</a>.</p>
+  </section>
+
+  <section>
+    <h2>If you visit our website</h2>
+    <p>When you load a page, its host (GitHub Pages) and our font provider (Google Fonts) receive your IP address and browser details to deliver it. Basis: our legitimate interest in running the website. They use this data under their own privacy policies (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's</a> and <a href="https://policies.google.com/privacy">Google's</a>), and may handle them in the US. We don't receive or keep this data.</p>
+  </section>
+
+  <section>
+    <h2>If you contact us</h2>
+    <p>We use your name, email address and message to reply and, if we work together, to arrange that work. We need them to reply. Basis: our legitimate interest in answering enquiries, or steps you ask for before a contract. We keep enquiries that don't lead to work for two years after our last message.</p>
+  </section>
+
+  <section>
+    <h2>If you work with us</h2>
+    <p>We use the work contact details of the people we deal with at our clients and suppliers (name, job title, work email and phone, correspondence) to run the contract. Basis: the contract, or our legitimate interest in running it where the contract is with your employer. We need these details to run the contract. We keep accounting records for six years, as tax law requires, and other contract records for six years after the work ends.</p>
+  </section>
+
+  <section id="prospects">
+    <h2>If we've found your business</h2>
+    <p>We look for UK businesses that might need our development services and may email them to offer those services.</p>
+    <ul>
+      <li><b>Sources:</b> publicly available ones: the Companies House register, public contract award notices (Contracts Finder and Find a Tender), trade-press news feeds, and the business's own website.</li>
+      <li><b>What we keep:</b> the company's name and number, at most one general contact address it publishes (such as hello@), where and when we found it, the notice or news item that led us to it (a headline can name a person), and a score we use to sort the list.</li>
+      <li><b>Basis:</b> our legitimate interest in finding business customers.</li>
+      <li><b>How long:</b> if we don't contact you, we delete your details one month after finding them. If we do, we delete them 12 months after our last contact.</li>
+      <li><b>Suppression list:</b> if you opt out, we delete your details and keep only your company number or web domain on a suppression list, for as long as we contact businesses this way.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Who else sees it</h2>
+    <p>Our email and hosting providers process personal data for us under contract. We also use an AI model provider, which handles it under its own terms; we've opted out of model training. The current list, and where each one handles it, is at <a href={`${noSlash}/privacy/providers`}>freedom45.co.uk/privacy/providers</a>. Where our email and hosting providers handle it outside the UK, it's protected by UK adequacy regulations or the ICO's approved contract terms; ask us for a copy of those terms.</p>
+  </section>
+
+  <section>
+    <h2>Your rights</h2>
+    <p><b>Your right to object.</b> You can object at any time to our use of your data for direct marketing, and we'll stop. You can also object to any other use based on legitimate interests, and we'll stop unless we have compelling grounds to continue. To opt out, reply "no thanks" to our email or write to <a href="mailto:contact@freedom45.co.uk">contact@freedom45.co.uk</a>.</p>
+    <p>You can also ask for a copy of your data, or ask us to correct it, delete it, restrict how we use it, or (for data you gave us under a contract) send it to you in a reusable format. Email <a href="mailto:contact@freedom45.co.uk">contact@freedom45.co.uk</a>.</p>
+    <p>You can complain to the Information Commissioner's Office at <a href="https://ico.org.uk/make-a-complaint/">ico.org.uk/make-a-complaint</a>.</p>
+  </section>
+</ContentLayout>
